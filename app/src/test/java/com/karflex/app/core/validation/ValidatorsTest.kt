@@ -116,4 +116,33 @@ class ValidatorsTest {
         assertNull(Validators.validateLogin("b!", "1"))
         assertNull(Validators.validateLogin("budi", "   "))
     }
+
+    // Rental duration
+
+    @Test
+    fun `duration accepts 1 to 365 days`() {
+        assertEquals(DurationInput.Valid(1), Validators.parseDuration("1"))
+        assertEquals(DurationInput.Valid(365), Validators.parseDuration("365"))
+        assertEquals(DurationInput.Valid(7), Validators.parseDuration(" 007 "))
+    }
+
+    @Test
+    fun `empty duration`() {
+        assertEquals(DurationInput.Invalid(DurationError.EMPTY), Validators.parseDuration(""))
+        assertEquals(DurationInput.Invalid(DurationError.EMPTY), Validators.parseDuration("   "))
+    }
+
+    @Test
+    fun `non-numbers and zero are not a positive number`() {
+        listOf("0", "000", "-1", "abc", "1.5", "1,5", "+3", "1e2", "٣").forEach {
+            assertEquals(it, DurationInput.Invalid(DurationError.NOT_POSITIVE_NUMBER), Validators.parseDuration(it))
+        }
+    }
+
+    @Test
+    fun `durations over 365 days are too long, without overflowing`() {
+        listOf("366", "999", "1000", "99999999999999999999").forEach {
+            assertEquals(it, DurationInput.Invalid(DurationError.TOO_LONG), Validators.parseDuration(it))
+        }
+    }
 }

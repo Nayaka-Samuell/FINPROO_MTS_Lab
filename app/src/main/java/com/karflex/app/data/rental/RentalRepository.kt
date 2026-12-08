@@ -1,11 +1,21 @@
 package com.karflex.app.data.rental
 
 import android.content.ContentValues
+import android.database.DatabaseUtils
 import androidx.core.database.sqlite.transaction
 import com.karflex.app.core.rental.RentalStatus
 import com.karflex.app.data.db.DbContract.Rentals
 import com.karflex.app.data.db.KarFlexDbHelper
 import java.time.LocalDate
+
+sealed interface RentResult {
+    data class Success(
+        val rentalId: Long,
+    ) : RentResult
+
+    /** Someone already has an Active rental on this vehicle. */
+    data object AlreadyRented : RentResult
+}
 
 /** Access to the Rentals table. Blocking calls: run them off the main thread. */
 class RentalRepository(
@@ -40,4 +50,38 @@ class RentalRepository(
             }
         }
     }
+
+    /**
+     * Rents a vehicle starting today (US-06). The "already rented?" check and the insert run in one
+     * exclusive transaction, so double taps or two users at once cannot create two Active rentals (T-14).
+     */
+    fun rent(
+        vehicleId: Long,
+        userId: Long,
+        durationDays: Int,
+        today: LocalDate,
+    ): RentResult =
+        dbHelper.writableDatabase.transaction {
+            completeExpired(today)
+            val alreadyRented =
+                DatabaseUtils.queryNumEntries(
+                    this,
+                    Rentals.TABLE,
+                    "${Rentals.VEHICLE_ID} = ? AND ${Rentals.STATUS} = ?",
+                    arrayOf(vehicleId.toString(), Rentals.STATUS_ACTIVE),
+                ) > 0
+            if (alreadyRented) {
+                RentResult.AlreadyRented
+            } else {
+                val values =
+                    ContentValues().apply {
+                        put(Rentals.VEHICLE_ID, vehicleId)
+                        put(Rentals.USER_ID, userId)
+                        put(Rentals.DURATION, durationDays)
+                        put(Rentals.START_DATE, today.toString())
+                        put(Rentals.STATUS, Rentals.STATUS_ACTIVE)
+                    }
+                RentResult.Success(insertOrThrow(Rentals.TABLE, null, values))
+            }
+        }
 }

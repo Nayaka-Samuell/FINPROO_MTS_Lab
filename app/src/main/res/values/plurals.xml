@@ -26,4 +26,17 @@
         <item quantity="one">Wrong code. %1$d attempt left.</item>
         <item quantity="other">Wrong code. %1$d attempts left.</item>
     </plurals>
+    <plurals name="error_duration_too_long">
+        <item quantity="one">Duration can be at most %1$d day</item>
+        <item quantity="other">Duration can be at most %1$d days</item>
+    </plurals>
+    <!-- %1$s = formatted total price, %2$d = days. -->
+    <plurals name="detail_total">
+        <item quantity="one">Total: %1$s for %2$d day</item>
+        <item quantity="other">Total: %1$s for %2$d days</item>
+    </plurals>
+    <plurals name="detail_rent_success">
+        <item quantity="one">Rented for %1$d day. Enjoy your ride!</item>
+        <item quantity="other">Rented for %1$d days. Enjoy your ride!</item>
+    </plurals>
 </resources>

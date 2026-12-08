@@ -2,22 +2,20 @@ package com.karflex.app.home
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import com.karflex.app.R
-import com.karflex.app.auth.openLoginClearingTask
-import com.karflex.app.core.session.SessionManager
+import com.karflex.app.auth.AuthenticatedActivity
 import com.karflex.app.databinding.ActivityHomeBinding
 import com.karflex.app.home.browse.BrowseFragment
 import com.karflex.app.home.myrental.MyRentalFragment
 import com.karflex.app.home.profile.ProfileFragment
 
-/** Hosts the three Home tabs behind a bottom navigation bar. */
-class HomeActivity : AppCompatActivity() {
+/** Hosts the three Home tabs behind a bottom navigation bar. Session guard comes from [AuthenticatedActivity]. */
+class HomeActivity : AuthenticatedActivity() {
     private lateinit var binding: ActivityHomeBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,18 +41,6 @@ class HomeActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             binding.homeBottomNav.selectedItemId = R.id.nav_browse
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        // Session guard (ARCHITECTURE "Auth"): every return to Home re-checks the limits.
-        val sessionManager = SessionManager(this)
-        val now = System.currentTimeMillis()
-        if (sessionManager.currentValid(now) == null) {
-            openLoginClearingTask()
-            return
-        }
-        sessionManager.touch(now)
     }
 
     private fun showTab(itemId: Int) {

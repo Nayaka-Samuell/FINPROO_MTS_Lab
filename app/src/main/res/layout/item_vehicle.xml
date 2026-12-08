@@ -6,7 +6,9 @@
     style="@style/Widget.KarFlex.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="@dimen/space_3">
+    android:layout_marginBottom="@dimen/space_3"
+    android:clickable="true"
+    android:focusable="true">
 
     <LinearLayout
         android:layout_width="match_parent"

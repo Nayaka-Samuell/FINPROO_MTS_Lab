@@ -25,13 +25,19 @@ class VehicleRepository(
 
     /** All vehicles, each flagged if it currently has an Active rental (any user). */
     fun getAllForBrowse(): List<BrowseVehicle> =
-        dbHelper.readableDatabase.rawQuery(BROWSE_QUERY, arrayOf(Rentals.STATUS_ACTIVE)).use { cursor ->
-            buildList {
-                while (cursor.moveToNext()) {
-                    add(BrowseVehicle(cursor.toVehicle(), cursor.getInt(cursor.getColumnIndexOrThrow(IS_RENTED)) == 1))
-                }
-            }
-        }
+        dbHelper.readableDatabase
+            .rawQuery("$BROWSE_SELECT ORDER BY v.${VehicleTable.VEHICLE_ID}", arrayOf(Rentals.STATUS_ACTIVE))
+            .use { cursor -> buildList { while (cursor.moveToNext()) add(cursor.toBrowseVehicle()) } }
+
+    /** One vehicle for the Detail screen, or null if the id does not exist. */
+    fun findForDetail(vehicleId: Long): BrowseVehicle? =
+        dbHelper.readableDatabase
+            .rawQuery(
+                "$BROWSE_SELECT WHERE v.${VehicleTable.VEHICLE_ID} = ?",
+                arrayOf(Rentals.STATUS_ACTIVE, vehicleId.toString()),
+            ).use { cursor -> if (cursor.moveToFirst()) cursor.toBrowseVehicle() else null }
+
+    private fun Cursor.toBrowseVehicle() = BrowseVehicle(toVehicle(), getInt(getColumnIndexOrThrow(IS_RENTED)) == 1)
 
     private fun Vehicle.toValues() =
         ContentValues().apply {
@@ -48,14 +54,14 @@ class VehicleRepository(
     private companion object {
         const val IS_RENTED = "IsRentedOut"
 
-        val BROWSE_QUERY =
+        /** First `?` is the Active status; callers append WHERE/ORDER BY with their own bound args. */
+        val BROWSE_SELECT =
             """
             SELECT v.*, EXISTS (
                 SELECT 1 FROM ${Rentals.TABLE} r
                 WHERE r.${Rentals.VEHICLE_ID} = v.${VehicleTable.VEHICLE_ID} AND r.${Rentals.STATUS} = ?
             ) AS $IS_RENTED
             FROM ${VehicleTable.TABLE} v
-            ORDER BY v.${VehicleTable.VEHICLE_ID}
             """.trimIndent()
     }
 }

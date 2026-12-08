@@ -19,6 +19,7 @@ import com.karflex.app.data.rental.RentalRepository
 import com.karflex.app.data.vehicle.VehicleRemoteSource
 import com.karflex.app.data.vehicle.VehicleRepository
 import com.karflex.app.databinding.FragmentBrowseBinding
+import com.karflex.app.vehicle.VehicleDetailActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -58,7 +59,10 @@ class BrowseFragment : Fragment() {
         rentalRepository = RentalRepository(dbHelper)
         remoteSource = VehicleRemoteSource(context)
 
-        val vehicleAdapter = VehicleAdapter(VolleyProvider.imageLoader(context))
+        val vehicleAdapter =
+            VehicleAdapter(VolleyProvider.imageLoader(context)) { vehicle ->
+                startActivity(VehicleDetailActivity.intent(context, vehicle.id))
+            }
         adapter = vehicleAdapter
         binding?.browseList?.apply {
             layoutManager = LinearLayoutManager(context)

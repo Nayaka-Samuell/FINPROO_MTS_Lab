@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- US-06 Vehicle Detail: photo, info, description, and a sticky rent bar (or the rented-out notice). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/detail_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/detail_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/action_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/detail_title"
+        app:titleTextAppearance="@style/TextAppearance.KarFlex.Lg" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/detail_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="invisible">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <FrameLayout
+                    android:id="@+id/detail_image_placeholder"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@color/primary_container"
+                    app:layout_constraintDimensionRatio="16:9"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@+id/detail_image_placeholder_icon"
+                        android:layout_width="@dimen/placeholder_icon_size"
+                        android:layout_height="@dimen/placeholder_icon_size"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_directions_car"
+                        app:tint="@color/primary" />
+                </FrameLayout>
+
+                <com.android.volley.toolbox.NetworkImageView
+                    android:id="@+id/detail_image"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintBottom_toBottomOf="@id/detail_image_placeholder"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/detail_image_placeholder" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/screen_padding">
+
+                <TextView
+                    android:id="@+id/detail_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityHeading="true"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Xxl"
+                    android:textColor="@color/text_primary"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/detail_brand"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_1"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Base"
+                    android:textColor="@color/text_secondary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/detail_type_chip"
+                        style="@style/Widget.KarFlex.InfoChip" />
+
+                    <TextView
+                        android:id="@+id/detail_transmission_chip"
+                        style="@style/Widget.KarFlex.InfoChip"
+                        android:layout_marginStart="@dimen/space_2" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:baselineAligned="true"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/detail_price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.KarFlex.Xl"
+                        android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_1"
+                        android:text="@string/price_per_day_suffix"
+                        android:textAppearance="@style/TextAppearance.KarFlex.Sm"
+                        android:textColor="@color/text_secondary" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_6"
+                    android:accessibilityHeading="true"
+                    android:text="@string/detail_about"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Lg"
+                    android:textColor="@color/text_primary"
+                    tools:targetApi="p" />
+
+                <TextView
+                    android:id="@+id/detail_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_2"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Base"
+                    android:textColor="@color/text_primary" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Sticky bottom bar: rent form, or the rented-out notice instead. -->
+    <FrameLayout
+        android:id="@+id/detail_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:elevation="@dimen/elevation_raised"
+        android:visibility="invisible">
+
+        <LinearLayout
+            android:id="@+id/detail_rent_form"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingTop="@dimen/space_2"
+            android:paddingBottom="@dimen/space_4">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/detail_duration_layout"
+                style="@style/Widget.KarFlex.TextField"
+                android:layout_marginTop="0dp"
+                android:hint="@string/field_duration"
+                app:suffixText="@string/duration_suffix_days">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/detail_duration_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                android:id="@+id/detail_total"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_2"
+                android:accessibilityLiveRegion="polite"
+                android:textAppearance="@style/TextAppearance.KarFlex.Sm"
+                android:textColor="@color/text_secondary"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/detail_rent_button"
+                style="@style/Widget.KarFlex.Button.Primary"
+                android:layout_marginTop="@dimen/space_3"
+                android:text="@string/detail_rent_action" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/detail_rented_notice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/rented"
+            android:drawablePadding="@dimen/space_3"
+            android:gravity="center_vertical"
+            android:padding="@dimen/space_4"
+            android:text="@string/detail_rented_notice"
+            android:textAppearance="@style/TextAppearance.KarFlex.Base"
+            android:textColor="@color/on_rented"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/ic_event_busy"
+            app:drawableTint="@color/on_rented" />
+    </FrameLayout>
+</LinearLayout>

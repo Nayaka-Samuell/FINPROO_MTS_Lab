@@ -55,6 +55,7 @@ app/src/main/java/com/karflex/app/
     rental/RentalRepository.kt
     model/ (User, Vehicle, Rental, RentalWithVehicle)
   auth/
+    AuthenticatedActivity.kt    base class: session guard di onResume + userId dari session
     LaunchActivity.kt           launcher: splash + session check → Home / Login (ADR-010)
     LoginActivity.kt, RegisterActivity.kt, OtpActivity.kt
   home/
@@ -140,7 +141,7 @@ Validasi: `id > 0`, string wajib non-blank, `price_per_day >= 0`, `image_url` di
 - **OTP:** cocok → `SessionManager.create(userId)` → Home (clear task). Salah 3x → OTP hangus, balik ke Login. Back → Login, OTP hangus.
 - **Session:** SharedPreferences `karflex_session` (MODE_PRIVATE): `userId`, `createdAt`, `lastActiveAt` (epoch ms). Valid kalo: user masih ada, `now - createdAt ≤ 7 hari`, `now - lastActiveAt ≤ 3 hari`, `now ≥ lastActiveAt` (jam ga mundur). Tiap app ke foreground → validasi, terus update `lastActiveAt`. Invalid → clear + Login.
 - **Logout:** `SessionManager.clear()` → Login dengan `FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK`.
-- **Guard:** semua Activity setelah login cek session di `onResume`; invalid → Login.
+- **Guard:** semua Activity setelah login extend `AuthenticatedActivity` (cek session di `onResume`; invalid → Login).
 - MFA: OTP SMS (dari soal).
 
 ## Role & permission matrix

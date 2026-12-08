@@ -49,6 +49,10 @@
         <activity
             android:name=".home.HomeActivity"
             android:exported="false" />
+        <activity
+            android:name=".vehicle.VehicleDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

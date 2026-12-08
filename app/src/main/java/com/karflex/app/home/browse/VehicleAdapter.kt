@@ -11,11 +11,13 @@ import com.android.volley.toolbox.ImageLoader
 import com.karflex.app.R
 import com.karflex.app.core.util.Formatters
 import com.karflex.app.data.model.BrowseVehicle
+import com.karflex.app.data.model.Vehicle
 import com.karflex.app.databinding.ItemVehicleBinding
 
 /** Vehicle cards for Browse. A rented-out vehicle gets the solid red card from docs/DESIGN.md. */
 class VehicleAdapter(
     private val imageLoader: ImageLoader,
+    private val onVehicleClick: (Vehicle) -> Unit,
 ) : ListAdapter<BrowseVehicle, VehicleAdapter.ViewHolder>(Diff) {
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -49,6 +51,8 @@ class VehicleAdapter(
             binding.vehicleImage.setImageUrl(vehicle.image, imageLoader)
 
             // Rented state: red background + white text + "Rented out" label, so it is not color-only.
+            binding.vehicleCard.setOnClickListener { onVehicleClick(vehicle) }
+
             val rented = item.isRentedOut
             binding.vehicleRentedLabel.isVisible = rented
             binding.vehicleCard.setCardBackgroundColor(color(if (rented) R.color.rented else R.color.surface))

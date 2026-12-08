@@ -18,6 +18,18 @@ enum class ValidationError(
     PHONE_TOO_LONG(Field.PHONE),
 }
 
+enum class DurationError { EMPTY, NOT_POSITIVE_NUMBER, TOO_LONG }
+
+sealed interface DurationInput {
+    data class Valid(
+        val days: Int,
+    ) : DurationInput
+
+    data class Invalid(
+        val error: DurationError,
+    ) : DurationInput
+}
+
 /**
  * Pure input rules (no Android imports) so they can be unit tested on the JVM.
  * Limits are agreed in docs/PRD.md US-01 and the S-01 plan.
@@ -29,6 +41,8 @@ object Validators {
     const val PASSWORD_MAX = 64
     const val PHONE_MIN_DIGITS = 10
     const val PHONE_MAX_DIGITS = 15
+    const val DURATION_MIN_DAYS = 1
+    const val DURATION_MAX_DAYS = 365
 
     private val usernamePattern = Regex("^[A-Za-z0-9_.]+$")
     private val phonePattern = Regex("^\\+?[0-9]+$")
@@ -91,4 +105,21 @@ object Validators {
             password.isEmpty() -> ValidationError.PASSWORD_EMPTY
             else -> null
         }
+
+    /**
+     * Rental duration in days (US-06/US-07): digits only, 1–365. Parsed without toInt() overflow,
+     * so "99999999999" is "too long", not a crash; "007" is 7.
+     */
+    fun parseDuration(raw: String): DurationInput {
+        val text = raw.trim()
+        if (text.isEmpty()) return DurationInput.Invalid(DurationError.EMPTY)
+        if (!text.all { it in '0'..'9' }) return DurationInput.Invalid(DurationError.NOT_POSITIVE_NUMBER)
+        val significant = text.trimStart('0')
+        if (significant.isEmpty()) return DurationInput.Invalid(DurationError.NOT_POSITIVE_NUMBER)
+        if (significant.length > DURATION_MAX_DAYS.toString().length) {
+            return DurationInput.Invalid(DurationError.TOO_LONG)
+        }
+        val days = significant.toInt()
+        return if (days > DURATION_MAX_DAYS) DurationInput.Invalid(DurationError.TOO_LONG) else DurationInput.Valid(days)
+    }
 }
