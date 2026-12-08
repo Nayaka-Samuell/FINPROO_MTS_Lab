@@ -33,6 +33,10 @@
     <string name="otp_title">Enter your code</string>
     <string name="otp_subtitle">We sent a 4-digit code to your phone by SMS.</string>
     <string name="otp_action">Verify</string>
+    <string name="otp_error_empty">Please enter the code from the SMS</string>
+    <string name="otp_error_length">The code has 4 digits</string>
+    <string name="otp_error_too_many_attempts">Too many attempts, please log in again</string>
+    <string name="otp_error_expired">This code has expired, please log in again</string>
 
     <!-- Register -->
     <string name="register_title">Create your account</string>

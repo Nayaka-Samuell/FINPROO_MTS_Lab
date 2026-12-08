@@ -55,6 +55,7 @@ app/src/main/java/com/karflex/app/
     rental/RentalRepository.kt
     model/ (User, Vehicle, Rental, RentalWithVehicle)
   auth/
+    LaunchActivity.kt           launcher: splash + session check → Home / Login (ADR-010)
     LoginActivity.kt, RegisterActivity.kt, OtpActivity.kt
   home/
     HomeActivity.kt             bottom nav host
@@ -153,7 +154,7 @@ Validasi: `id > 0`, string wajib non-blank, `price_per_day >= 0`, `image_url` di
 | Profile, Location, Logout | ✗ | ✓ |
 
 ## Manifest
-- `android:allowBackup="false"`, `android:usesCleartextTraffic="false"`, semua Activity `exported="false"` kecuali launcher.
+- `android:allowBackup="false"`, `android:usesCleartextTraffic="false"`, semua Activity `exported="false"` kecuali launcher (`LaunchActivity`).
 
 ## Permissions (manifest)
 | Permission | Kenapa |

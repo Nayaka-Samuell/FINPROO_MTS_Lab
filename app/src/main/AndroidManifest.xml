@@ -22,16 +22,21 @@
         android:theme="@style/Theme.KarFlex"
         android:usesCleartextTraffic="false">
 
+        <!-- Entry point: splash while the session is checked, then Home or Login. -->
         <activity
-            android:name=".auth.LoginActivity"
+            android:name=".auth.LaunchActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.KarFlex.Starting">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".auth.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".auth.RegisterActivity"
             android:exported="false"
@@ -40,7 +45,7 @@
             android:name=".auth.OtpActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
-        <!-- Reached after OTP (S-03). Not exported: other apps cannot open it directly. -->
+        <!-- Reached after OTP or from a valid session. Not exported: other apps cannot open it directly. -->
         <activity
             android:name=".home.HomeActivity"
             android:exported="false" />

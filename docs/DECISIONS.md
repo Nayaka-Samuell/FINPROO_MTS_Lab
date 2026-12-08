@@ -79,3 +79,11 @@ ADR ga diedit kalo udah diterima. Mau ganti keputusan = bikin ADR baru yang "Men
 - **Opsi:** 1. Wizard "Empty Views Activity" (+ versi Gradle/AGP/Kotlin pasti cocok sama Quail, wrapper jar ada; − ada file template yang dibuang) 2. Gradle ditulis manual (+ rapi dari awal; − versi AGP/Gradle ditebak, wrapper jar binary ga bisa ditulis)
 - **Keputusan:** Opsi 1. Package `com.karflex.app`, minSdk 26, Kotlin DSL. Isi wizard dipindah ke root repo.
 - **Konsekuensi:** Versi build tools ngikut Android Studio user; library tambahan (Volley, Maps) dicek versi stabil terbaru.
+
+## ADR-010 — Splash screen pake core-splashscreen
+- **Tanggal:** 2026-12-08
+- **Status:** Diterima
+- **Konteks:** User mau ada splash pas app dibuka. App butuh titik masuk yang ngecek session (US-11) sebelum milih Home atau Login.
+- **Opsi:** 1. `androidx.core:core-splashscreen` + `LaunchActivity` tanpa layout (+ resmi AndroidX, tampilan sama dari API 26 sampai 37, nempel ke API splash Android 12+; − 1 library) 2. Activity splash bikinan sendiri pake layout + timer (− dilarang guideline Android 12+, bikin user nunggu, dobel splash di Android 12+) 3. Tanpa splash, routing tanpa tampilan (+ 0 library; − ga sesuai keinginan user)
+- **Keputusan:** Opsi 1, versi 1.2.0. Splash cuma nongol selama ngecek session, ga ditahan timer. Ikon = logo mark, background token `background` (ikut dark mode).
+- **Konsekuensi:** `LaunchActivity` jadi launcher; Login `exported=false`. Lint `CustomSplashScreen` di-suppress di class itu (heuristik nama, bukan splash bikinan sendiri).

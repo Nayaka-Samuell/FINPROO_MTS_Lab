@@ -9,6 +9,8 @@ import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import com.karflex.app.R
+import com.karflex.app.auth.openLoginClearingTask
+import com.karflex.app.core.session.SessionManager
 import com.karflex.app.databinding.ActivityHomeBinding
 import com.karflex.app.home.browse.BrowseFragment
 import com.karflex.app.home.myrental.MyRentalFragment
@@ -41,6 +43,18 @@ class HomeActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             binding.homeBottomNav.selectedItemId = R.id.nav_browse
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Session guard (ARCHITECTURE "Auth"): every return to Home re-checks the limits.
+        val sessionManager = SessionManager(this)
+        val now = System.currentTimeMillis()
+        if (sessionManager.currentValid(now) == null) {
+            openLoginClearingTask()
+            return
+        }
+        sessionManager.touch(now)
     }
 
     private fun showTab(itemId: Int) {

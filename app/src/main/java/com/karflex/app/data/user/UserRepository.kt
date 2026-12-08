@@ -42,6 +42,20 @@ class UserRepository(
         }
     }
 
+    /** True if the user behind a stored session still exists. */
+    fun exists(userId: Long): Boolean =
+        dbHelper.readableDatabase
+            .query(
+                Users.TABLE,
+                arrayOf(Users.USER_ID),
+                "${Users.USER_ID} = ?",
+                arrayOf(userId.toString()),
+                null,
+                null,
+                null,
+                "1",
+            ).use { it.moveToFirst() }
+
     /** Looks up a user for the login check. Matching is case-insensitive via the column's NOCASE collation. */
     fun findCredentials(username: String): UserCredentials? =
         dbHelper.readableDatabase

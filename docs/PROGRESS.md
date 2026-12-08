@@ -4,8 +4,8 @@
 
 ## Posisi sekarang
 - **Fase:** 5 — Build per slice
-- **Slice aktif:** S-02 Login (`feat/login`) — kode beres, nunggu tes manual
-- **Nunggu dari gw:** push `main`, bikin branch `feat/login`, tes Login + SMS di emulator, commit S-02
+- **Slice aktif:** S-03 OTP + session — kode beres, nunggu tes manual (S-02 + S-03 di-commit bareng, keputusan user)
+- **Nunggu dari gw:** tes alur Login → OTP → Home + splash, commit S-02 dan S-03
 
 ## Status fase
 | Fase | Status |
@@ -27,7 +27,7 @@
 |---|---|---|---|---|---|
 | S-01 | Register (+ kerangka layar Login) | US-01 | feat/register | Claude | Done (`71d4509`) |
 | S-02 | Login + kirim OTP (+ kerangka layar OTP) | US-02 | feat/login | Claude | Review |
-| S-03 | OTP + session | US-03, US-11 | feat/otp | | Todo |
+| S-03 | OTP verify + session + splash | US-03, US-04, US-11 | feat/login | Claude | Review |
 
 ## Log sesi
 ### 2026-12-07
@@ -59,9 +59,10 @@
 - S-01 di-commit + merge ke main lokal (`71d4509`)
 - S-02: `findCredentials` (query `?`), `LoginAuthenticator` (hash dummy buat username ga dikenal, anti timing), `OtpGenerator` (SecureRandom 4 digit), `OtpChallenge` (3x salah, kadaluarsa 5 menit, jam mundur = expired, sekali pakai) + `PendingOtp` (memori doang), `SmsSender`, izin SEND_SMS runtime, kerangka `OtpActivity` (back = OTP hangus)
 - Cek S-02: ktlint ✅, lint No issues ✅, unit test 42/42 ✅, assembleDebug ✅
+- S-03: `OtpActivity` verify (format salah ga makan jatah, salah 3x/kadaluarsa → Login), `SessionPolicy` + `SessionManager` (prefs private, idle 3h, absolut 7h, jam mundur = invalid), `LaunchActivity` + splash core-splashscreen 1.2.0 (ADR-010), guard session di `HomeActivity.onResume`, `UserRepository.exists`
+- Cek S-03: ktlint ✅, lint No issues ✅, unit test 48/48 ✅, assembleDebug ✅
 
 ## Known issues / tech debt
-- HomeActivity belum bisa dibuka sampai S-03 (OTP)
 - Rotasi layar pas dialog izin SMS kebuka: user harus klik Log in lagi (user yang udah diverifikasi ga disimpen lintas rotasi)
 - SMS gagal "diam-diam" (misal ga ada sinyal) ga kedeteksi; cuma error langsung dari SmsManager yang ditangkep (keputusan S-02 no. 3)
 - Rotasi layar pas Register lagi proses: akun tetep kebikin tapi hasilnya ga ditampilin (coroutine ke-cancel). Kalau user klik lagi → "Username already taken". Dipertimbangin ViewModel di Fase 6

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Splash icon: the logo mark, scaled to sit inside the 192dp safe circle of the 288dp splash canvas
+  (Android 12+ splash spec). Drawn at 144dp and scaled up by the system. Same artwork as logo_mark.xml.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp"
+    android:height="144dp"
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <group
+        android:scaleX="2.8"
+        android:scaleY="2.8"
+        android:translateX="88"
+        android:translateY="88">
+        <path
+            android:fillColor="@color/primary"
+            android:pathData="M10,0h20a10,10 0,0 1,10 10v20a10,10 0,0 1,-10 10h-20a10,10 0,0 1,-10 -10v-20a10,10 0,0 1,10 -10z" />
+        <path
+            android:fillColor="@color/on_primary"
+            android:pathData="M12,9h4.5v9.2l8.3,-9.2h5.6l-8.6,9.3 9.2,12.7h-5.5l-6.8,-9.6 -2.2,2.4v7.2h-4.5z" />
+    </group>
+</vector>

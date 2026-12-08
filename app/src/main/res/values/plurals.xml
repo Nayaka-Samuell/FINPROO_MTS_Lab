@@ -22,4 +22,8 @@
         <item quantity="one">Phone number must be at most %1$d digit</item>
         <item quantity="other">Phone number must be at most %1$d digits</item>
     </plurals>
+    <plurals name="otp_error_wrong">
+        <item quantity="one">Wrong code. %1$d attempt left.</item>
+        <item quantity="other">Wrong code. %1$d attempts left.</item>
+    </plurals>
 </resources>
