@@ -52,6 +52,8 @@ dependencies {
     implementation(libs.material)
     implementation(libs.volley)
     testImplementation(libs.junit)
+    // Real org.json for JVM unit tests (the Android one is a stub there). Not shipped in the APK.
+    testImplementation(libs.org.json)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 }

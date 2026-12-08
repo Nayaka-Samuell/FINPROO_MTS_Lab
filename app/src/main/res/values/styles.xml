@@ -62,4 +62,23 @@
         <item name="android:textAppearance">@style/TextAppearance.KarFlex.Base</item>
         <item name="android:textColor">@color/text_secondary</item>
     </style>
+
+    <!-- Flat card with a thin divider border (DESIGN "Elevation"). -->
+    <style name="Widget.KarFlex.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/surface</item>
+        <item name="cardCornerRadius">@dimen/radius_lg</item>
+        <item name="cardElevation">@dimen/elevation_none</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="strokeWidth">@dimen/stroke_card</item>
+    </style>
+
+    <style name="Widget.KarFlex.InfoChip" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:paddingHorizontal">@dimen/space_2</item>
+        <item name="android:paddingVertical">@dimen/space_1</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Xs</item>
+        <item name="android:textColor">@color/on_primary_container</item>
+    </style>
 </resources>

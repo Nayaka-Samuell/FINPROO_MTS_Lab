@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vehicle card (DESIGN "VehicleCard"): 16:9 photo, name, brand, chips, price. Rented variant set in code. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/vehicle_card"
+    style="@style/Widget.KarFlex.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_3">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Shown while loading and when the image fails: the photo simply stays transparent on top. -->
+            <FrameLayout
+                android:id="@+id/vehicle_image_placeholder"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@color/primary_container"
+                app:layout_constraintDimensionRatio="16:9"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@+id/vehicle_image_placeholder_icon"
+                    android:layout_width="@dimen/placeholder_icon_size"
+                    android:layout_height="@dimen/placeholder_icon_size"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_directions_car"
+                    app:tint="@color/primary" />
+            </FrameLayout>
+
+            <com.android.volley.toolbox.NetworkImageView
+                android:id="@+id/vehicle_image"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:scaleType="centerCrop"
+                app:layout_constraintBottom_toBottomOf="@id/vehicle_image_placeholder"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/vehicle_image_placeholder" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_4">
+
+            <TextView
+                android:id="@+id/vehicle_rented_label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/space_2"
+                android:drawablePadding="@dimen/space_1"
+                android:gravity="center_vertical"
+                android:text="@string/browse_rented_out"
+                android:textAppearance="@style/TextAppearance.KarFlex.Xs"
+                android:textColor="@color/on_rented"
+                android:visibility="gone"
+                app:drawableStartCompat="@drawable/ic_event_busy"
+                app:drawableTint="@color/on_rented" />
+
+            <TextView
+                android:id="@+id/vehicle_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.KarFlex.Lg"
+                android:textColor="@color/text_primary" />
+
+            <TextView
+                android:id="@+id/vehicle_brand"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.KarFlex.Sm"
+                android:textColor="@color/text_secondary" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_3"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/vehicle_transmission_chip"
+                    style="@style/Widget.KarFlex.InfoChip" />
+
+                <TextView
+                    android:id="@+id/vehicle_type_chip"
+                    style="@style/Widget.KarFlex.InfoChip"
+                    android:layout_marginStart="@dimen/space_2" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/vehicle_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Xl"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:id="@+id/vehicle_price_suffix"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_1"
+                    android:text="@string/price_per_day_suffix"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Sm"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

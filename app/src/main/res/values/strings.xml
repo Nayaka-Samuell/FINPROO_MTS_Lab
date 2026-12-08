@@ -7,6 +7,16 @@
     <string name="nav_my_rental">My Rental</string>
     <string name="nav_profile">Profile</string>
 
+    <!-- Browse -->
+    <string name="browse_rented_out">Rented out</string>
+    <string name="price_per_day_suffix">/day</string>
+    <string name="browse_loading">Loading vehicles</string>
+    <string name="browse_error_title">Couldn\'t load vehicles</string>
+    <string name="browse_error_body">Check your internet connection and try again.</string>
+    <string name="browse_empty_title">No vehicles yet</string>
+    <string name="browse_empty_body">Vehicles will show up here once they\'re available.</string>
+    <string name="action_try_again">Try again</string>
+
     <!-- Temporary copy for empty tabs (Fase 4). Replaced when each slice lands. -->
     <string name="my_rental_subtitle">Your active rentals</string>
     <string name="profile_subtitle">Your account</string>

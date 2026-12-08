@@ -4,8 +4,8 @@
 
 ## Posisi sekarang
 - **Fase:** 5 — Build per slice
-- **Slice aktif:** S-03 OTP + session — kode beres, nunggu tes manual (S-02 + S-03 di-commit bareng, keputusan user)
-- **Nunggu dari gw:** tes alur Login → OTP → Home + splash, commit S-02 dan S-03
+- **Slice aktif:** S-04 Browse (`feat/browse`) — kode beres, nunggu tes manual
+- **Nunggu dari gw:** tes Browse di emulator, commit S-04
 
 ## Status fase
 | Fase | Status |
@@ -26,8 +26,9 @@
 | ID | Slice | User story | Branch | Agent | Status |
 |---|---|---|---|---|---|
 | S-01 | Register (+ kerangka layar Login) | US-01 | feat/register | Claude | Done (`71d4509`) |
-| S-02 | Login + kirim OTP (+ kerangka layar OTP) | US-02 | feat/login | Claude | Review |
-| S-03 | OTP verify + session + splash | US-03, US-04, US-11 | feat/login | Claude | Review |
+| S-02 | Login + kirim OTP (+ kerangka layar OTP) | US-02 | feat/login | Claude | Done (`1f17300`) |
+| S-03 | OTP verify + session + splash | US-03, US-04, US-11 | feat/otp-session | Claude | Done (`f8ec1d3`) |
+| S-04 | Browse (Volley → SQLite → list) | US-05 | feat/browse | Claude | Review |
 
 ## Log sesi
 ### 2026-12-07
@@ -61,6 +62,10 @@
 - Cek S-02: ktlint ✅, lint No issues ✅, unit test 42/42 ✅, assembleDebug ✅
 - S-03: `OtpActivity` verify (format salah ga makan jatah, salah 3x/kadaluarsa → Login), `SessionPolicy` + `SessionManager` (prefs private, idle 3h, absolut 7h, jam mundur = invalid), `LaunchActivity` + splash core-splashscreen 1.2.0 (ADR-010), guard session di `HomeActivity.onResume`, `UserRepository.exists`
 - Cek S-03: ktlint ✅, lint No issues ✅, unit test 48/48 ✅, assembleDebug ✅
+- S-02 + S-03 di-commit dan merge ke main (`f8ec1d3`). Catatan: `1f17300` sendirian ga bisa di-build (ikut kebawa file S-03), aman lewat `f8ec1d3`
+- S-04: `VolleyProvider` (1 queue + ImageLoader LruCache), `VehicleJsonParser` (validasi ketat, item invalid di-skip), `VehicleRemoteSource` (coroutine, cancel ikut lifecycle), `VehicleRepository` (insert 1 transaksi, flag rented lewat EXISTS), `RentalStatus` + `RentalRepository.completeExpired`, `Formatters.rupiah`, `BrowseFragment` + `VehicleAdapter` (card merah + label "Rented out"), state loading (skeleton) / error + Retry / empty
+- Temuan: 2 dari 4 gambar di JSON soal rusak (Brio 404, Vario timeout). Ditangani pake placeholder ikon sesuai type. Perlu ditanyain ke aslab + ditulis di dokumen .doc
+- Cek S-04: ktlint ✅, lint No issues ✅, unit test 61/61 ✅, assembleDebug ✅
 
 ## Known issues / tech debt
 - Rotasi layar pas dialog izin SMS kebuka: user harus klik Log in lagi (user yang udah diverifikasi ga disimpen lintas rotasi)

@@ -115,6 +115,7 @@ Diimplementasi di `res/values/colors.xml` + `res/values-night/colors.xml`, `them
 |---|---|---|---|
 | `motion-fast` | 150ms | ease-out (`decelerate`) | press state, ganti status |
 | `motion-base` | 220ms | ease-out | pindah screen, dialog muncul |
+| `motion-pulse` | 900ms | linear, bolak-balik | skeleton loading (mati kalau animasi sistem dimatiin) |
 - Pake transisi default Navigation/Activity. Hormati setting "Remove animations" sistem.
 
 ## Komponen inti

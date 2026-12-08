@@ -3,4 +3,6 @@
 <resources>
     <integer name="motion_fast">150</integer>
     <integer name="motion_base">220</integer>
+    <!-- Slow loop for skeleton placeholders. -->
+    <integer name="motion_pulse">900</integer>
 </resources>
