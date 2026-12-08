@@ -50,6 +50,10 @@
             android:name=".home.HomeActivity"
             android:exported="false" />
         <activity
+            android:name=".history.RentalHistoryActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".vehicle.VehicleDetailActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

@@ -110,6 +110,15 @@ class RentalRepository(
         )
     }
 
+    /** All of the user's rentals, Active and Completed, newest first (US-09). Expired ones are completed first. */
+    fun getAllForUser(
+        userId: Long,
+        today: LocalDate,
+    ): List<RentalWithVehicle> {
+        completeExpired(today)
+        return queryWithVehicle("r.${Rentals.USER_ID} = ?", arrayOf(userId.toString()))
+    }
+
     /**
      * Changes the duration of one of the user's Active rentals, then re-checks completion (PRD US-07).
      * The `UserID` condition means another user's rental id simply matches nothing (T-06).

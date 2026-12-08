@@ -55,6 +55,23 @@
         <item name="rippleColor">@color/error</item>
     </style>
 
+    <!-- Profile menu row: leading icon, label, trailing chevron, 56dp tall. -->
+    <style name="Widget.KarFlex.MenuItem" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/menu_item_height</item>
+        <item name="android:paddingHorizontal">@dimen/space_4</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">@dimen/space_4</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Base</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="drawableTint">@color/text_secondary</item>
+        <item name="drawableEndCompat">@drawable/ic_chevron_right</item>
+    </style>
+
     <!-- Full-width text link with a 48dp touch target. -->
     <style name="Widget.KarFlex.TextLink" parent="">
         <item name="android:layout_width">match_parent</item>

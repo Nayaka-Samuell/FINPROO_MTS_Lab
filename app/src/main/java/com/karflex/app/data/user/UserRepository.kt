@@ -42,6 +42,27 @@ class UserRepository(
         }
     }
 
+    /** Account details for the Profile header, or null if the user no longer exists. */
+    fun findById(userId: Long): User? =
+        dbHelper.readableDatabase
+            .query(
+                Users.TABLE,
+                arrayOf(Users.USER_ID, Users.USERNAME, Users.PHONE_NUMBER),
+                "${Users.USER_ID} = ?",
+                arrayOf(userId.toString()),
+                null,
+                null,
+                null,
+                "1",
+            ).use { cursor ->
+                if (!cursor.moveToFirst()) return@use null
+                User(
+                    id = cursor.getLong(cursor.getColumnIndexOrThrow(Users.USER_ID)),
+                    username = cursor.getString(cursor.getColumnIndexOrThrow(Users.USERNAME)),
+                    phoneNumber = cursor.getString(cursor.getColumnIndexOrThrow(Users.PHONE_NUMBER)),
+                )
+            }
+
     /** True if the user behind a stored session still exists. */
     fun exists(userId: Long): Boolean =
         dbHelper.readableDatabase

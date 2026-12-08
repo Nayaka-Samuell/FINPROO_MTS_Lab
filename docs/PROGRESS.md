@@ -4,8 +4,8 @@
 
 ## Posisi sekarang
 - **Fase:** 5 — Build per slice
-- **Slice aktif:** S-06 My Rental (`feat/my-rental`) — kode beres, nunggu tes manual
-- **Nunggu dari gw:** tes My Rental di emulator, commit S-06
+- **Slice aktif:** S-07 Profile + Logout + Rental History (`feat/profile`) — kode beres, nunggu tes manual
+- **Nunggu dari gw:** tes Profile/History/Logout di emulator, commit S-07; kabar aslab soal Maps "demo" (buat S-08)
 
 ## Status fase
 | Fase | Status |
@@ -30,7 +30,10 @@
 | S-03 | OTP verify + session + splash | US-03, US-04, US-11 | feat/otp-session | Claude | Done (`f8ec1d3`) |
 | S-04 | Browse (Volley → SQLite → list) | US-05 | feat/browse | Claude | Done (`eb192f2`) |
 | S-05 | Vehicle Detail + Rent | US-06 | feat/vehicle-detail | Claude | Done (`a353e6b`) |
-| S-06 | My Rental (list, update, cancel) | US-07 | feat/my-rental | Claude | Review |
+| S-06 | My Rental (list, update, cancel) | US-07 | feat/my-rental | Claude | Done (`d4aa67d`) |
+| S-07 | Profile + Logout + Rental History | US-08, US-09 | feat/profile | Claude | Review |
+| S-08 | Store Location (Maps) | US-10 | feat/location | | Todo (nunggu keputusan Maps) |
+| S-09 | Dark mode toggle | US-12 | feat/theme | | Todo (Should) |
 
 ## Log sesi
 ### 2026-12-07
@@ -73,6 +76,9 @@
 - S-04 (`eb192f2`) dan S-05 (`a353e6b`) di-merge ke main + push
 - S-06: `RentalRepository.getActiveForUser/updateDuration/cancel` (semua `AND UserID = ?`, T-06; cancel = hapus fisik), `RentalWithVehicle` + `RentalStatus.lastDay`, `Formatters.date` ("7 Dec 2026"), `MyRentalFragment` + `MyRentalAdapter` (card horizontal, rentang tanggal, dialog update yang tetep kebuka kalau invalid, dialog konfirmasi cancel), empty state → tab Browse (`HomeActivity.selectTab`), pesan error durasi dipake bareng (`core/ui/DurationMessages.kt`)
 - Cek S-06: ktlint ✅, lint No issues ✅, unit test 67/67 ✅, assembleDebug ✅
+- S-06 di-merge ke main (`d4aa67d`)
+- S-07: `ProfileFragment` (avatar inisial, username, HP, menu, logout + konfirmasi → session dihapus + Login clear task; user ga ada → logout otomatis), `RentalHistoryActivity` + `HistoryAdapter` (semua rental user terbaru dulu, status teks + titik hijau/abu, search nama kendaraan, state kosong/ga ketemu), `RentalSearch` (murni + test), `RentalRepository.getAllForUser`, `UserRepository.findById`; layout placeholder tab dihapus
+- Cek S-07: ktlint ✅, lint No issues ✅, unit test 71/71 ✅, assembleDebug ✅
 
 ## Known issues / tech debt
 - Rotasi layar pas dialog izin SMS kebuka: user harus klik Log in lagi (user yang udah diverifikasi ga disimpen lintas rotasi)

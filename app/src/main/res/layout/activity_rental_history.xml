@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- US-09 Rental History: toolbar, search, list of the user's rentals. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/history_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/history_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="@string/action_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="@string/history_title"
+        app:titleTextAppearance="@style/TextAppearance.KarFlex.Lg" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/history_search_layout"
+        style="@style/Widget.KarFlex.TextField"
+        android:layout_marginHorizontal="@dimen/screen_padding"
+        android:layout_marginTop="0dp"
+        android:layout_marginBottom="@dimen/space_3"
+        android:hint="@string/history_search_hint"
+        app:endIconMode="clear_text"
+        app:startIconDrawable="@drawable/ic_search">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/history_search_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionSearch"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/history_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/screen_padding"
+            android:paddingBottom="@dimen/space_4"
+            android:visibility="gone" />
+
+        <include
+            android:id="@+id/history_state"
+            layout="@layout/view_state_message"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
