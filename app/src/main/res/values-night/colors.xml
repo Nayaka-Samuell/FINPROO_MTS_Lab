@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design tokens: colors (dark). Source of truth: docs/DESIGN.md -->
+<resources>
+    <color name="primary">#6CCBD0</color>
+    <color name="on_primary">#00292C</color>
+    <color name="primary_container">#1F3A3C</color>
+    <color name="on_primary_container">#E6EDED</color>
+    <color name="background">#0F1516</color>
+    <color name="surface">#182022</color>
+    <color name="text_primary">#E6EDED</color>
+    <color name="text_secondary">#A3B2B4</color>
+    <color name="outline">#6F8486</color>
+    <color name="divider">#2A3537</color>
+    <color name="rented">#9F2A22</color>
+    <color name="on_rented">#FFFFFF</color>
+    <color name="status_active">#74D394</color>
+    <color name="status_completed">#9CA3AF</color>
+    <color name="error">#F2B8B5</color>
+    <color name="on_error">#601410</color>
+</resources>

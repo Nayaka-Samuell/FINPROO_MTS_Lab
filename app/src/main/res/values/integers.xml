@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design tokens: motion durations (ms). Source of truth: docs/DESIGN.md -->
+<resources>
+    <integer name="motion_fast">150</integer>
+    <integer name="motion_base">220</integer>
+</resources>

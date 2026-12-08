@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Design tokens: spacing, radius, elevation, sizes. Source of truth: docs/DESIGN.md -->
+<resources>
+    <dimen name="space_1">4dp</dimen>
+    <dimen name="space_2">8dp</dimen>
+    <dimen name="space_3">12dp</dimen>
+    <dimen name="space_4">16dp</dimen>
+    <dimen name="space_6">24dp</dimen>
+    <dimen name="space_8">32dp</dimen>
+    <dimen name="space_12">48dp</dimen>
+    <dimen name="space_16">64dp</dimen>
+    <dimen name="screen_padding">@dimen/space_4</dimen>
+
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+
+    <dimen name="elevation_none">0dp</dimen>
+    <dimen name="elevation_raised">3dp</dimen>
+    <dimen name="stroke_card">1dp</dimen>
+
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="thumbnail_size">96dp</dimen>
+    <dimen name="logo_height">40dp</dimen>
+
+    <dimen name="text_xs">12sp</dimen>
+    <dimen name="text_sm">14sp</dimen>
+    <dimen name="text_base">16sp</dimen>
+    <dimen name="text_lg">18sp</dimen>
+    <dimen name="text_xl">22sp</dimen>
+    <dimen name="text_2xl">28sp</dimen>
+    <dimen name="line_xs">16sp</dimen>
+    <dimen name="line_sm">20sp</dimen>
+    <dimen name="line_base">24sp</dimen>
+    <dimen name="line_lg">26sp</dimen>
+    <dimen name="line_xl">28sp</dimen>
+    <dimen name="line_2xl">34sp</dimen>
+</resources>

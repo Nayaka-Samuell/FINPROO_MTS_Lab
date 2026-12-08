@@ -1,0 +1,6 @@
+# Copy this file to local.properties (it is gitignored) and fill in real values.
+# Android Studio writes sdk.dir automatically when you open the project.
+sdk.dir=C\:\path\to\Android\Sdk
+
+# Google Maps key for the Location page. Added in the Location slice. Never commit the real key.
+MAPS_API_KEY=your-maps-api-key-here

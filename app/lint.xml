@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Android Studio Quail 1 ships AGP 9.2.x; newer AGP needs a newer IDE, which the course forbids. -->
+    <issue id="AndroidGradlePluginVersion" severity="ignore" />
+    <!-- Design tokens are defined up front (docs/DESIGN.md) and used as slices land. Only token files are exempt. -->
+    <issue id="UnusedResources">
+        <ignore path="src/main/res/values/colors.xml" />
+        <ignore path="src/main/res/values-night/colors.xml" />
+        <ignore path="src/main/res/values/dimens.xml" />
+        <ignore path="src/main/res/values/integers.xml" />
+    </issue>
+</lint>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- KarFlex logo mark: a "K" inside a rounded primary square. Original artwork, no external license. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/logo_height"
+    android:height="@dimen/logo_height"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="@color/primary"
+        android:pathData="M10,0h20a10,10 0,0 1,10 10v20a10,10 0,0 1,-10 10h-20a10,10 0,0 1,-10 -10v-20a10,10 0,0 1,10 -10z" />
+    <path
+        android:fillColor="@color/on_primary"
+        android:pathData="M12,9h4.5v9.2l8.3,-9.2h5.6l-8.6,9.3 9.2,12.7h-5.5l-6.8,-9.6 -2.2,2.4v7.2h-4.5z" />
+</vector>
