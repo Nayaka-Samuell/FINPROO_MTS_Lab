@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Component styles built on the design tokens. Source of truth: docs/DESIGN.md -->
+<resources>
+    <!-- Logo mark + "KarFlex" wordmark as a single TextView. -->
+    <style name="Widget.KarFlex.Wordmark" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:text">@string/app_name</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Xl</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:drawablePadding">@dimen/space_3</item>
+        <item name="drawableStartCompat">@drawable/logo_mark</item>
+    </style>
+
+    <style name="Widget.KarFlex.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_4</item>
+        <item name="boxStrokeColor">@color/primary</item>
+        <item name="boxCornerRadiusTopStart">@dimen/radius_sm</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/radius_sm</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/radius_sm</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/radius_sm</item>
+        <item name="hintTextAppearance">@style/TextAppearance.KarFlex.Sm</item>
+        <item name="errorTextAppearance">@style/TextAppearance.KarFlex.Xs</item>
+    </style>
+
+    <style name="Widget.KarFlex.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Button</item>
+    </style>
+
+    <!-- Full-width text link with a 48dp touch target. -->
+    <style name="Widget.KarFlex.TextLink" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Sm</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+
+    <style name="Widget.KarFlex.ScreenTitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_8</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Xxl</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="Widget.KarFlex.ScreenSubtitle" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/space_2</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Base</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+</resources>

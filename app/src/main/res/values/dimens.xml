@@ -21,6 +21,7 @@
     <dimen name="stroke_card">1dp</dimen>
 
     <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="button_height">56dp</dimen>
     <dimen name="icon_size">24dp</dimen>
     <dimen name="thumbnail_size">96dp</dimen>
     <dimen name="logo_height">40dp</dimen>

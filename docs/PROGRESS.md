@@ -3,9 +3,9 @@
 > Dibaca agent tiap awal sesi, diupdate tiap akhir slice/sesi.
 
 ## Posisi sekarang
-- **Fase:** 4 — Fondasi
-- **Slice aktif:** -
-- **Nunggu dari gw:** buka folder `KarFlex` di Studio, Run (cek 3 tab), hapus `KarflexWizzard`, commit Fase 4
+- **Fase:** 5 — Build per slice
+- **Slice aktif:** S-01 Register (`feat/register`) — kode beres, nunggu tes manual
+- **Nunggu dari gw:** tes Register di emulator, commit + merge S-01
 
 ## Status fase
 | Fase | Status |
@@ -14,8 +14,8 @@
 | 1 Requirements | ✅ |
 | 2 Design | ✅ |
 | 3 Arsitektur | ✅ |
-| 4 Fondasi | ⏳ (kode beres, nunggu cek di emulator) |
-| 5 Build | ⬜ |
+| 4 Fondasi | ✅ |
+| 5 Build | ⏳ |
 | 6 Hardening | ⬜ |
 | 7 Testing | ⬜ |
 | 8 Rilis | ⬜ |
@@ -25,7 +25,9 @@
 ## Slice board
 | ID | Slice | User story | Branch | Agent | Status |
 |---|---|---|---|---|---|
-| S-01 | | US-01 | feat/ | | Todo |
+| S-01 | Register (+ kerangka layar Login) | US-01 | feat/register | Claude | Review |
+| S-02 | Login | US-02 | feat/login | | Todo |
+| S-03 | OTP + session | US-03, US-11 | feat/otp | | Todo |
 
 ## Log sesi
 ### 2026-12-07
@@ -51,9 +53,13 @@
 - Manifest: allowBackup=false, fullBackupContent=false, data extraction exclude semua, cleartext off, INTERNET aja
 - Cek: assembleDebug ✅, ktlintCheck ✅, lintDebug 0 error/0 warning ✅, testDebugUnitTest 4/4 ✅
 - Maps: aslab bilang boleh "demo" atau OpenStreetMap → nunggu klarifikasi, keputusan di slice Location
+- Fase 4 di-commit (`1187b01` docs, `0a6c3b5` fondasi), Studio buka `KarFlex`, 3 tab jalan
+- S-01: `Validators` (username 3–30 `[A-Za-z0-9_.]`, password 6–64 code point, phone 10–15 digit, spasi/strip dibuang), `PasswordHasher` (PBKDF2), `UserRepository.register`, `RegisterActivity`, kerangka `LoginActivity` (launcher)
+- Cek S-01: ktlint ✅, lint No issues ✅, unit test 25/25 ✅, assembleDebug ✅
 
 ## Known issues / tech debt
-- Launcher sementara = HomeActivity (dipindah di slice Login)
+- HomeActivity belum bisa dibuka sampai S-03 (OTP)
+- Rotasi layar pas Register lagi proses: akun tetep kebikin tapi hasilnya ga ditampilin (coroutine ke-cancel). Kalau user klik lagi → "Username already taken". Dipertimbangin ViewModel di Fase 6
 - `KarFlexApp` (Application) belum dibikin, nunggu dibutuhin (theme mode / Volley di slice Browse)
 - Lint `UnusedResources` di-ignore khusus file token (`app/lint.xml`)
 - AGP 9.2.1 dikunci (Quail 1); lint `AndroidGradlePluginVersion` di-ignore

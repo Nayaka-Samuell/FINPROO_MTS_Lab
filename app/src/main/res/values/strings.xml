@@ -10,4 +10,32 @@
     <!-- Temporary copy for empty tabs (Fase 4). Replaced when each slice lands. -->
     <string name="my_rental_subtitle">Your active rentals</string>
     <string name="profile_subtitle">Your account</string>
+
+    <!-- Shared form fields -->
+    <string name="field_username">Username</string>
+    <string name="field_password">Password</string>
+    <string name="field_phone">Phone number</string>
+
+    <!-- Login -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to rent your next ride.</string>
+    <string name="login_action">Log in</string>
+    <string name="login_register_link">Don\'t have an account? Register here!</string>
+
+    <!-- Register -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">It only takes a minute.</string>
+    <string name="register_action">Create account</string>
+    <string name="register_action_loading">Creating account…</string>
+    <string name="register_login_link">Already has an account? Log in here</string>
+    <string name="register_success">Account created. Please log in.</string>
+
+    <!-- Validation errors (shown as Toast, required by the case, and on the field) -->
+    <string name="error_username_empty">Username is required</string>
+    <string name="error_username_characters">Username can only use letters, numbers, _ and .</string>
+    <string name="error_username_taken">Username already taken</string>
+    <string name="error_password_empty">Password is required</string>
+    <string name="error_phone_empty">Phone number is required</string>
+    <string name="error_phone_format">Phone number can only contain digits, with an optional + at the start</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
 </resources>
