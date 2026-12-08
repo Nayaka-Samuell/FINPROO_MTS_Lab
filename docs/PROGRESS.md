@@ -4,8 +4,8 @@
 
 ## Posisi sekarang
 - **Fase:** 5 — Build per slice
-- **Slice aktif:** S-05 Vehicle Detail + Rent — kode beres, nunggu tes manual (S-04 + S-05 di-commit bareng di `feat/browse`)
-- **Nunggu dari gw:** tes Browse + Detail + Rent di emulator, commit S-04 dan S-05
+- **Slice aktif:** S-06 My Rental (`feat/my-rental`) — kode beres, nunggu tes manual
+- **Nunggu dari gw:** tes My Rental di emulator, commit S-06
 
 ## Status fase
 | Fase | Status |
@@ -28,8 +28,9 @@
 | S-01 | Register (+ kerangka layar Login) | US-01 | feat/register | Claude | Done (`71d4509`) |
 | S-02 | Login + kirim OTP (+ kerangka layar OTP) | US-02 | feat/login | Claude | Done (`1f17300`) |
 | S-03 | OTP verify + session + splash | US-03, US-04, US-11 | feat/otp-session | Claude | Done (`f8ec1d3`) |
-| S-04 | Browse (Volley → SQLite → list) | US-05 | feat/browse | Claude | Review |
-| S-05 | Vehicle Detail + Rent | US-06 | feat/browse | Claude | Review |
+| S-04 | Browse (Volley → SQLite → list) | US-05 | feat/browse | Claude | Done (`eb192f2`) |
+| S-05 | Vehicle Detail + Rent | US-06 | feat/vehicle-detail | Claude | Done (`a353e6b`) |
+| S-06 | My Rental (list, update, cancel) | US-07 | feat/my-rental | Claude | Review |
 
 ## Log sesi
 ### 2026-12-07
@@ -69,6 +70,9 @@
 - Cek S-04: ktlint ✅, lint No issues ✅, unit test 61/61 ✅, assembleDebug ✅
 - S-05: `VehicleDetailActivity` (foto, info, deskripsi, bar sewa sticky, notice rented, total harga real-time), `Validators.parseDuration` (1–365, anti overflow), `RentalRepository.rent` (cek + insert 1 transaksi, T-14), `VehicleRepository.findForDetail`, refactor guard session ke `AuthenticatedActivity` (userId cuma dari session, T-06), klik card Browse → Detail
 - Cek S-05: ktlint ✅, lint No issues ✅, unit test 65/65 ✅, assembleDebug ✅
+- S-04 (`eb192f2`) dan S-05 (`a353e6b`) di-merge ke main + push
+- S-06: `RentalRepository.getActiveForUser/updateDuration/cancel` (semua `AND UserID = ?`, T-06; cancel = hapus fisik), `RentalWithVehicle` + `RentalStatus.lastDay`, `Formatters.date` ("7 Dec 2026"), `MyRentalFragment` + `MyRentalAdapter` (card horizontal, rentang tanggal, dialog update yang tetep kebuka kalau invalid, dialog konfirmasi cancel), empty state → tab Browse (`HomeActivity.selectTab`), pesan error durasi dipake bareng (`core/ui/DurationMessages.kt`)
+- Cek S-06: ktlint ✅, lint No issues ✅, unit test 67/67 ✅, assembleDebug ✅
 
 ## Known issues / tech debt
 - Rotasi layar pas dialog izin SMS kebuka: user harus klik Log in lagi (user yang udah diverifikasi ga disimpen lintas rotasi)

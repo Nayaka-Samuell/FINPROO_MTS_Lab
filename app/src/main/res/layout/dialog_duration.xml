@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Body of the "Update duration" dialog. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/space_6"
+    android:paddingTop="@dimen/space_2">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/dialog_duration_layout"
+        style="@style/Widget.KarFlex.TextField"
+        android:layout_marginTop="0dp"
+        android:hint="@string/field_duration"
+        app:suffixText="@string/duration_suffix_days">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/dialog_duration_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="3"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+</FrameLayout>

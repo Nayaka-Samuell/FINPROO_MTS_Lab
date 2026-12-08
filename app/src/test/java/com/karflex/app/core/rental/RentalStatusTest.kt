@@ -37,4 +37,12 @@ class RentalStatusTest {
         assertNull(RentalStatus.parseStartDate(""))
         assertNull(RentalStatus.parseStartDate("2026-02-30"))
     }
+
+    @Test
+    fun `last day is start plus duration, the day before it completes`() {
+        val last = RentalStatus.lastDay(dec7, 2)
+        assertEquals(LocalDate.of(2026, 12, 9), last)
+        assertFalse(RentalStatus.isCompleted(dec7, 2, last))
+        assertTrue(RentalStatus.isCompleted(dec7, 2, last.plusDays(1)))
+    }
 }

@@ -17,8 +17,8 @@ import com.karflex.app.core.ui.applySystemBarsAndImePadding
 import com.karflex.app.core.ui.showFieldError
 import com.karflex.app.core.ui.showToast
 import com.karflex.app.core.ui.textValue
+import com.karflex.app.core.ui.toMessage
 import com.karflex.app.core.util.Formatters
-import com.karflex.app.core.validation.DurationError
 import com.karflex.app.core.validation.DurationInput
 import com.karflex.app.core.validation.Validators
 import com.karflex.app.data.db.KarFlexDbHelper
@@ -143,7 +143,7 @@ class VehicleDetailActivity : AuthenticatedActivity() {
                 }
 
                 is DurationInput.Invalid -> {
-                    showFieldError(binding.detailDurationLayout, durationMessage(input.error))
+                    showFieldError(binding.detailDurationLayout, input.error.toMessage(this))
                     return
                 }
             }
@@ -180,25 +180,6 @@ class VehicleDetailActivity : AuthenticatedActivity() {
             }
         }
     }
-
-    private fun durationMessage(error: DurationError): String =
-        when (error) {
-            DurationError.EMPTY -> {
-                getString(R.string.error_duration_empty)
-            }
-
-            DurationError.NOT_POSITIVE_NUMBER -> {
-                getString(R.string.error_duration_not_positive)
-            }
-
-            DurationError.TOO_LONG -> {
-                resources.getQuantityString(
-                    R.plurals.error_duration_too_long,
-                    Validators.DURATION_MAX_DAYS,
-                    Validators.DURATION_MAX_DAYS,
-                )
-            }
-        }
 
     private fun setLoading(loading: Boolean) {
         binding.detailRentButton.isEnabled = !loading

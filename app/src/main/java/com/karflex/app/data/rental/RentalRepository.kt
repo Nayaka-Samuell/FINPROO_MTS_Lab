@@ -6,7 +6,10 @@ import androidx.core.database.sqlite.transaction
 import com.karflex.app.core.rental.RentalStatus
 import com.karflex.app.data.db.DbContract.Rentals
 import com.karflex.app.data.db.KarFlexDbHelper
+import com.karflex.app.data.model.RentalWithVehicle
+import com.karflex.app.data.vehicle.toVehicle
 import java.time.LocalDate
+import com.karflex.app.data.db.DbContract.Vehicle as VehicleTable
 
 sealed interface RentResult {
     data class Success(
@@ -15,6 +18,16 @@ sealed interface RentResult {
 
     /** Someone already has an Active rental on this vehicle. */
     data object AlreadyRented : RentResult
+}
+
+sealed interface UpdateDurationResult {
+    /** [stillActive] is false when the new, shorter duration has already passed (now Completed). */
+    data class Updated(
+        val stillActive: Boolean,
+    ) : UpdateDurationResult
+
+    /** Not this user's rental, or no longer Active. */
+    data object NotActive : UpdateDurationResult
 }
 
 /** Access to the Rentals table. Blocking calls: run them off the main thread. */
@@ -84,4 +97,90 @@ class RentalRepository(
                 RentResult.Success(insertOrThrow(Rentals.TABLE, null, values))
             }
         }
+
+    /** The user's Active rentals, newest first (US-07). Expired ones are completed first. */
+    fun getActiveForUser(
+        userId: Long,
+        today: LocalDate,
+    ): List<RentalWithVehicle> {
+        completeExpired(today)
+        return queryWithVehicle(
+            "r.${Rentals.USER_ID} = ? AND r.${Rentals.STATUS} = ?",
+            arrayOf(userId.toString(), Rentals.STATUS_ACTIVE),
+        )
+    }
+
+    /**
+     * Changes the duration of one of the user's Active rentals, then re-checks completion (PRD US-07).
+     * The `UserID` condition means another user's rental id simply matches nothing (T-06).
+     */
+    fun updateDuration(
+        rentalId: Long,
+        userId: Long,
+        durationDays: Int,
+        today: LocalDate,
+    ): UpdateDurationResult =
+        dbHelper.writableDatabase.transaction {
+            val values = ContentValues().apply { put(Rentals.DURATION, durationDays) }
+            val updated = update(Rentals.TABLE, values, OWN_ACTIVE_RENTAL, ownActiveArgs(rentalId, userId))
+            if (updated == 0) {
+                UpdateDurationResult.NotActive
+            } else {
+                completeExpired(today)
+                val stillActive =
+                    DatabaseUtils.queryNumEntries(this, Rentals.TABLE, OWN_ACTIVE_RENTAL, ownActiveArgs(rentalId, userId)) > 0
+                UpdateDurationResult.Updated(stillActive)
+            }
+        }
+
+    /** Cancels (physically deletes, as the case requires) one of the user's Active rentals. */
+    fun cancel(
+        rentalId: Long,
+        userId: Long,
+    ): Boolean = dbHelper.writableDatabase.delete(Rentals.TABLE, OWN_ACTIVE_RENTAL, ownActiveArgs(rentalId, userId)) > 0
+
+    private fun queryWithVehicle(
+        where: String,
+        args: Array<String>,
+    ): List<RentalWithVehicle> =
+        dbHelper.readableDatabase.rawQuery("$RENTAL_WITH_VEHICLE_SELECT WHERE $where $NEWEST_FIRST", args).use { cursor ->
+            buildList {
+                while (cursor.moveToNext()) {
+                    val start = RentalStatus.parseStartDate(cursor.getString(cursor.getColumnIndexOrThrow(START_ALIAS))) ?: continue
+                    add(
+                        RentalWithVehicle(
+                            rentalId = cursor.getLong(cursor.getColumnIndexOrThrow(RENTAL_ID_ALIAS)),
+                            vehicle = cursor.toVehicle(),
+                            durationDays = cursor.getInt(cursor.getColumnIndexOrThrow(DURATION_ALIAS)),
+                            startDate = start,
+                            status = cursor.getString(cursor.getColumnIndexOrThrow(STATUS_ALIAS)),
+                        ),
+                    )
+                }
+            }
+        }
+
+    private fun ownActiveArgs(
+        rentalId: Long,
+        userId: Long,
+    ) = arrayOf(rentalId.toString(), userId.toString(), Rentals.STATUS_ACTIVE)
+
+    private companion object {
+        const val OWN_ACTIVE_RENTAL = "${Rentals.RENTAL_ID} = ? AND ${Rentals.USER_ID} = ? AND ${Rentals.STATUS} = ?"
+
+        const val RENTAL_ID_ALIAS = "r_RentalID"
+        const val DURATION_ALIAS = "r_Duration"
+        const val START_ALIAS = "r_StartDate"
+        const val STATUS_ALIAS = "r_Status"
+
+        val RENTAL_WITH_VEHICLE_SELECT =
+            """
+            SELECT r.${Rentals.RENTAL_ID} AS $RENTAL_ID_ALIAS, r.${Rentals.DURATION} AS $DURATION_ALIAS,
+                   r.${Rentals.START_DATE} AS $START_ALIAS, r.${Rentals.STATUS} AS $STATUS_ALIAS, v.*
+            FROM ${Rentals.TABLE} r
+            JOIN ${VehicleTable.TABLE} v ON v.${VehicleTable.VEHICLE_ID} = r.${Rentals.VEHICLE_ID}
+            """.trimIndent()
+
+        const val NEWEST_FIRST = "ORDER BY r.${Rentals.START_DATE} DESC, r.${Rentals.RENTAL_ID} DESC"
+    }
 }

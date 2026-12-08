@@ -43,6 +43,11 @@ class HomeActivity : AuthenticatedActivity() {
         }
     }
 
+    /** Lets a tab send the user to another tab, e.g. "Browse vehicles" from the My Rental empty state. */
+    fun selectTab(itemId: Int) {
+        binding.homeBottomNav.selectedItemId = itemId
+    }
+
     private fun showTab(itemId: Int) {
         val fragment: Fragment =
             when (itemId) {

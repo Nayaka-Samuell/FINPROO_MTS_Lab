@@ -2,6 +2,7 @@ package com.karflex.app.core.util
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import java.time.LocalDate
 
 class FormattersTest {
     @Test
@@ -18,5 +19,12 @@ class FormattersTest {
         assertEquals("-Rp 1.500", Formatters.rupiah(-1_500))
         assertEquals("Rp 9.223.372.036.854.775.807", Formatters.rupiah(Long.MAX_VALUE))
         assertEquals("-Rp 9.223.372.036.854.775.808", Formatters.rupiah(Long.MIN_VALUE))
+    }
+
+    @Test
+    fun `date uses day, short English month and year`() {
+        assertEquals("7 Dec 2026", Formatters.date(LocalDate.of(2026, 12, 7)))
+        assertEquals("1 Jan 2027", Formatters.date(LocalDate.of(2027, 1, 1)))
+        assertEquals("29 Feb 2028", Formatters.date(LocalDate.of(2028, 2, 29)))
     }
 }

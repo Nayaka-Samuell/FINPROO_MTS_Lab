@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rental card (DESIGN "RentalCard" my-rental variant): thumbnail left, details right, actions below. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.KarFlex.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_3">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/space_3">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/rental_thumbnail"
+                layout="@layout/view_vehicle_thumbnail" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_3"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/rental_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Lg"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:id="@+id/rental_brand"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Sm"
+                    android:textColor="@color/text_secondary" />
+
+                <TextView
+                    android:id="@+id/rental_dates"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_2"
+                    android:drawablePadding="@dimen/space_1"
+                    android:gravity="center_vertical"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Sm"
+                    android:textColor="@color/text_primary"
+                    app:drawableStartCompat="@drawable/ic_event_available"
+                    app:drawableTint="@color/text_secondary" />
+
+                <TextView
+                    android:id="@+id/rental_duration"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_1"
+                    android:textAppearance="@style/TextAppearance.KarFlex.Sm"
+                    android:textColor="@color/text_secondary" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rental_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_3"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/rental_cancel_button"
+                style="@style/Widget.KarFlex.Button.DestructiveText"
+                android:text="@string/my_rental_cancel" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/rental_update_button"
+                style="@style/Widget.KarFlex.Button.Secondary"
+                android:layout_marginStart="@dimen/space_2"
+                android:text="@string/my_rental_update" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

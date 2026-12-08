@@ -34,6 +34,27 @@
         <item name="android:textAppearance">@style/TextAppearance.KarFlex.Button</item>
     </style>
 
+    <!-- Secondary action (DESIGN "Button" secondary): outlined. -->
+    <style name="Widget.KarFlex.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="strokeColor">@color/outline</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Button</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+
+    <!-- Destructive ghost action (DESIGN "Button" destructive, text variant). -->
+    <style name="Widget.KarFlex.Button.DestructiveText" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:textAppearance">@style/TextAppearance.KarFlex.Button</item>
+        <item name="android:textColor">@color/error</item>
+        <item name="rippleColor">@color/error</item>
+    </style>
+
     <!-- Full-width text link with a 48dp touch target. -->
     <style name="Widget.KarFlex.TextLink" parent="">
         <item name="android:layout_width">match_parent</item>
