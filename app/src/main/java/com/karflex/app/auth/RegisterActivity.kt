@@ -6,10 +6,10 @@ import android.view.inputmethod.EditorInfo
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.textfield.TextInputLayout
 import com.karflex.app.R
 import com.karflex.app.core.security.PasswordHasher
 import com.karflex.app.core.ui.applySystemBarsAndImePadding
+import com.karflex.app.core.ui.showFieldError
 import com.karflex.app.core.ui.showToast
 import com.karflex.app.core.ui.textValue
 import com.karflex.app.core.validation.Field
@@ -102,16 +102,6 @@ class RegisterActivity : AppCompatActivity() {
                 Field.PHONE -> binding.registerPhoneLayout
             }
         showFieldError(layout, error.toMessage(this))
-    }
-
-    /** The case requires a Toast for every error; the field is marked too so users see where. */
-    private fun showFieldError(
-        layout: TextInputLayout,
-        message: String,
-    ) {
-        layout.error = message
-        layout.editText?.requestFocus()
-        showToast(message)
     }
 
     private fun clearFieldErrors() {

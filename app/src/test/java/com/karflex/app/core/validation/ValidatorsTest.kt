@@ -105,4 +105,15 @@ class ValidatorsTest {
         assertEquals(ValidationError.PHONE_EMPTY, Validators.validateRegistration("budi", "secret1", ""))
         assertNull(Validators.validateRegistration("budi", "secret1", "081234567890"))
     }
+
+    // Login
+
+    @Test
+    fun `login only checks for empty fields`() {
+        assertEquals(ValidationError.USERNAME_EMPTY, Validators.validateLogin("", "x"))
+        assertEquals(ValidationError.PASSWORD_EMPTY, Validators.validateLogin("budi", ""))
+        // Format rules from Register do not apply: these reach the generic credentials check instead.
+        assertNull(Validators.validateLogin("b!", "1"))
+        assertNull(Validators.validateLogin("budi", "   "))
+    }
 }

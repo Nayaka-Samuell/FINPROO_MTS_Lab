@@ -20,7 +20,19 @@
     <string name="login_title">Welcome back</string>
     <string name="login_subtitle">Log in to rent your next ride.</string>
     <string name="login_action">Log in</string>
+    <string name="login_action_loading">Logging in…</string>
+    <string name="login_invalid_credentials">Invalid username or password</string>
+    <string name="login_sms_permission_denied">SMS permission is needed to send your login code. You can allow it in Settings.</string>
+    <string name="login_sms_failed">Couldn\'t send the code by SMS. Please try again.</string>
+    <!-- SMS body. %1$s = 4-digit code. -->
+    <string name="otp_sms_message">Your KarFlex login code is %1$s. Don\'t share it with anyone.</string>
     <string name="login_register_link">Don\'t have an account? Register here!</string>
+
+    <!-- OTP -->
+    <string name="field_otp">4-digit code</string>
+    <string name="otp_title">Enter your code</string>
+    <string name="otp_subtitle">We sent a 4-digit code to your phone by SMS.</string>
+    <string name="otp_action">Verify</string>
 
     <!-- Register -->
     <string name="register_title">Create your account</string>

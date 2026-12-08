@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/otp_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_16"
+        android:paddingBottom="@dimen/space_6">
+
+        <TextView style="@style/Widget.KarFlex.Wordmark" />
+
+        <TextView
+            style="@style/Widget.KarFlex.ScreenTitle"
+            android:accessibilityHeading="true"
+            android:text="@string/otp_title"
+            tools:targetApi="p" />
+
+        <TextView
+            style="@style/Widget.KarFlex.ScreenSubtitle"
+            android:text="@string/otp_subtitle" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/otp_code_layout"
+            style="@style/Widget.KarFlex.TextField"
+            android:layout_marginTop="@dimen/space_6"
+            android:hint="@string/field_otp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/otp_code_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:autofillHints="smsOTPCode"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:maxLength="4"
+                android:maxLines="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/otp_verify_button"
+            style="@style/Widget.KarFlex.Button.Primary"
+            android:layout_marginTop="@dimen/space_6"
+            android:text="@string/otp_action" />
+    </LinearLayout>
+</ScrollView>

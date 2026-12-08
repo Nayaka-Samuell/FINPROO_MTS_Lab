@@ -77,4 +77,18 @@ object Validators {
         password: String,
         phone: String,
     ): ValidationError? = validateUsername(username) ?: validatePassword(password) ?: validatePhone(phone)
+
+    /**
+     * Login only checks for empty fields. Format rules are deliberately not applied here:
+     * any other problem must surface as the single generic "invalid username or password".
+     */
+    fun validateLogin(
+        username: String,
+        password: String,
+    ): ValidationError? =
+        when {
+            username.isEmpty() -> ValidationError.USERNAME_EMPTY
+            password.isEmpty() -> ValidationError.PASSWORD_EMPTY
+            else -> null
+        }
 }

@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Volley (vehicle JSON + images). SEND_SMS is added in the OTP slice; Maps key in the Location slice. -->
+    <!-- Volley (vehicle JSON + images). Maps key comes in the Location slice. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- OTP by SMS (required by the case). Requested at runtime when the user taps Log in. -->
+    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <!-- Still installable on devices without SMS; login then shows a clear error. -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
 
     <application
         android:allowBackup="false"
@@ -27,6 +34,10 @@
         </activity>
         <activity
             android:name=".auth.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".auth.OtpActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <!-- Reached after OTP (S-03). Not exported: other apps cannot open it directly. -->

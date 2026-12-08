@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
+import com.google.android.material.textfield.TextInputLayout
 
 fun Context.showToast(
     @StringRes message: Int,
@@ -17,6 +18,18 @@ fun Context.showToast(
 
 fun Context.showToast(message: CharSequence) {
     Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+}
+
+/**
+ * The case requires a Toast for every form error; the field is marked too so users see where.
+ */
+fun Context.showFieldError(
+    layout: TextInputLayout,
+    message: String,
+) {
+    layout.error = message
+    layout.editText?.requestFocus()
+    showToast(message)
 }
 
 /** Current text of an input, never null. */

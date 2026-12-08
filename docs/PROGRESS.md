@@ -4,8 +4,8 @@
 
 ## Posisi sekarang
 - **Fase:** 5 — Build per slice
-- **Slice aktif:** S-01 Register (`feat/register`) — kode beres, nunggu tes manual
-- **Nunggu dari gw:** tes Register di emulator, commit + merge S-01
+- **Slice aktif:** S-02 Login (`feat/login`) — kode beres, nunggu tes manual
+- **Nunggu dari gw:** push `main`, bikin branch `feat/login`, tes Login + SMS di emulator, commit S-02
 
 ## Status fase
 | Fase | Status |
@@ -25,8 +25,8 @@
 ## Slice board
 | ID | Slice | User story | Branch | Agent | Status |
 |---|---|---|---|---|---|
-| S-01 | Register (+ kerangka layar Login) | US-01 | feat/register | Claude | Review |
-| S-02 | Login | US-02 | feat/login | | Todo |
+| S-01 | Register (+ kerangka layar Login) | US-01 | feat/register | Claude | Done (`71d4509`) |
+| S-02 | Login + kirim OTP (+ kerangka layar OTP) | US-02 | feat/login | Claude | Review |
 | S-03 | OTP + session | US-03, US-11 | feat/otp | | Todo |
 
 ## Log sesi
@@ -56,9 +56,14 @@
 - Fase 4 di-commit (`1187b01` docs, `0a6c3b5` fondasi), Studio buka `KarFlex`, 3 tab jalan
 - S-01: `Validators` (username 3–30 `[A-Za-z0-9_.]`, password 6–64 code point, phone 10–15 digit, spasi/strip dibuang), `PasswordHasher` (PBKDF2), `UserRepository.register`, `RegisterActivity`, kerangka `LoginActivity` (launcher)
 - Cek S-01: ktlint ✅, lint No issues ✅, unit test 25/25 ✅, assembleDebug ✅
+- S-01 di-commit + merge ke main lokal (`71d4509`)
+- S-02: `findCredentials` (query `?`), `LoginAuthenticator` (hash dummy buat username ga dikenal, anti timing), `OtpGenerator` (SecureRandom 4 digit), `OtpChallenge` (3x salah, kadaluarsa 5 menit, jam mundur = expired, sekali pakai) + `PendingOtp` (memori doang), `SmsSender`, izin SEND_SMS runtime, kerangka `OtpActivity` (back = OTP hangus)
+- Cek S-02: ktlint ✅, lint No issues ✅, unit test 42/42 ✅, assembleDebug ✅
 
 ## Known issues / tech debt
 - HomeActivity belum bisa dibuka sampai S-03 (OTP)
+- Rotasi layar pas dialog izin SMS kebuka: user harus klik Log in lagi (user yang udah diverifikasi ga disimpen lintas rotasi)
+- SMS gagal "diam-diam" (misal ga ada sinyal) ga kedeteksi; cuma error langsung dari SmsManager yang ditangkep (keputusan S-02 no. 3)
 - Rotasi layar pas Register lagi proses: akun tetep kebikin tapi hasilnya ga ditampilin (coroutine ke-cancel). Kalau user klik lagi → "Username already taken". Dipertimbangin ViewModel di Fase 6
 - `KarFlexApp` (Application) belum dibikin, nunggu dibutuhin (theme mode / Volley di slice Browse)
 - Lint `UnusedResources` di-ignore khusus file token (`app/lint.xml`)

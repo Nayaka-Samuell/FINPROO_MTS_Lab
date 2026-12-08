@@ -4,6 +4,8 @@ import android.content.ContentValues
 import android.database.sqlite.SQLiteConstraintException
 import com.karflex.app.data.db.DbContract.Users
 import com.karflex.app.data.db.KarFlexDbHelper
+import com.karflex.app.data.model.User
+import com.karflex.app.data.model.UserCredentials
 
 sealed interface RegisterResult {
     data class Success(
@@ -39,4 +41,29 @@ class UserRepository(
             RegisterResult.UsernameTaken
         }
     }
+
+    /** Looks up a user for the login check. Matching is case-insensitive via the column's NOCASE collation. */
+    fun findCredentials(username: String): UserCredentials? =
+        dbHelper.readableDatabase
+            .query(
+                Users.TABLE,
+                arrayOf(Users.USER_ID, Users.USERNAME, Users.PHONE_NUMBER, Users.PASSWORD),
+                "${Users.USERNAME} = ?",
+                arrayOf(username),
+                null,
+                null,
+                null,
+                "1",
+            ).use { cursor ->
+                if (!cursor.moveToFirst()) return@use null
+                UserCredentials(
+                    user =
+                        User(
+                            id = cursor.getLong(cursor.getColumnIndexOrThrow(Users.USER_ID)),
+                            username = cursor.getString(cursor.getColumnIndexOrThrow(Users.USERNAME)),
+                            phoneNumber = cursor.getString(cursor.getColumnIndexOrThrow(Users.PHONE_NUMBER)),
+                        ),
+                    passwordHash = cursor.getString(cursor.getColumnIndexOrThrow(Users.PASSWORD)),
+                )
+            }
 }
