@@ -24,6 +24,7 @@ Project ini tugas kuliah COSC6103 (case `O272-COSC6103-KF01-00`), dinilai pake s
 | code-quality.md §8 tooling | ktlint (format/lint) + Android Lint | Stack Kotlin |
 | testing.md §5 tools | JUnit (unit, logic validasi + DB pake Robolectric kalo perlu) + Espresso (flow kritis, opsional) | Stack Kotlin |
 | release.md §1–5 staging/prod/CI | "Rilis" = zip project + dokumen .doc | Tugas kuliah |
+| AGENTS.md §5 step 6 Commit | Agent **ga boleh** `git add` / `commit` / `push`. Agent cuma kasih usulan commit message (conventional) + daftar file, user yang commit + push manual. Git read-only (status, diff, log) boleh | Keputusan user |
 | ui.md §8 cek 360/768/1280px | Cek di HP kecil (≈360dp) + HP standar, portrait | Android native |
 
 ## 3. Security yang tetep wajib
